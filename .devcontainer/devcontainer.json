@@ -1,0 +1,25 @@
+{
+    "name": "AtCoder",
+    "dockerComposeFile": ["../compose.yaml"],
+    "service": "atcoder",
+    "workspaceFolder": "/workspace",
+    "shutdownAction": "stopCompose",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-vscode.cpptools",
+                "ms-python.python",
+                "ms-python.debugpy"
+            ],
+            "settings": {
+                "terminal.integrated.defaultProfile.linux": "bash",
+                "python.defaultInterpreterPath": "/opt/venv/bin/python",
+                "C_Cpp.default.compilerPath": "/usr/local/bin/g++",
+                "C_Cpp.default.cppStandard": "gnu++23",
+                "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+                "C_Cpp.default.includePath": ["${workspaceFolder}/**", "/opt/ac-library"],
+                "C_Cpp.default.defines": ["LOCAL"]
+            }
+        }
+    }
+}

@@ -1,0 +1,27 @@
+name: atcoder-docker
+
+services:
+  atcoder:
+    build:
+      context: ./docker
+      additional_contexts:
+        atcoder-env: ${ATCODER_ENV_DIR:-../atcoder-env}
+    image: atcoder-docker
+    init: true
+    command: ["sleep", "infinity"]
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - atcoder-env-home:/root/.config/atcoder-env
+    environment:
+      TZ: Asia/Tokyo
+    # gdb, LeakSanitizer
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+    ulimits:
+      stack: -1
+
+volumes:
+  atcoder-env-home:

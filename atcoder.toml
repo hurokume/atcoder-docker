@@ -1,0 +1,28 @@
+default_language = "cpp"
+contest_dir = "problems"
+
+[test]
+default_time_limit = 2.0
+kill_factor = 2.0
+
+# C++23 (GCC 15.2.0)
+[languages.cpp]
+source = "main.cpp"
+template = "templates/main.cpp"
+compile = "g++ -std=gnu++23 -O2 -Wall -Wextra -DLOCAL -I/opt/ac-library -fconstexpr-depth=1024 -fconstexpr-loop-limit=524288 -fconstexpr-ops-limit=2097152 -ftrivial-auto-var-init=zero -pthread -o {exe} {src} -Wl,--as-needed -lgmpxx -lgmp -lstdc++exp"
+run = "{exe}"
+submit_language = ['^C\+\+\s*23\s*\(GCC', '^C\+\+.*GCC', '^C\+\+']
+
+# Python (CPython 3.13.7)
+[languages.python]
+source = "main.py"
+template = "templates/main.py"
+run = "{python} -X int_max_str_digits=0 {src}"
+submit_language = ['^Python\s*\(CPython', '^Python']
+
+# Python (PyPy 3.11-v7.3.20)
+[languages.pypy]
+source = "main.py"
+template = "templates/main.py"
+run = "pypy3 -X int_max_str_digits=0 {src}"
+submit_language = ['^Python\s*\(PyPy']

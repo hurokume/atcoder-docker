@@ -1,0 +1,29 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C++: デバッグ (sample-1)",
+            "type": "cppdbg",
+            "request": "launch",
+            "preLaunchTask": "C++: デバッグビルド",
+            "program": "${fileDirname}/a.debug",
+            "args": ["<", "${fileDirname}/tests/sample-1.in"],
+            "cwd": "${fileDirname}",
+            "environment": [{ "name": "ASAN_OPTIONS", "value": "detect_leaks=0:abort_on_error=1" }],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [{ "text": "-enable-pretty-printing", "ignoreFailures": true }]
+        },
+        {
+            "name": "Python: デバッグ (sample-1)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/scripts/run_with_input.py",
+            "args": ["${fileDirname}/tests/sample-1.in", "${file}"],
+            "cwd": "${fileDirname}",
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}

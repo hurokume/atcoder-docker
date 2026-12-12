@@ -1,0 +1,122 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "AtCoder: ログイン",
+            "type": "process",
+            "command": "atcoder",
+            "args": ["login"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "AtCoder: コンテスト準備",
+            "type": "process",
+            "command": "bash",
+            "args": ["${workspaceFolder}/scripts/ac-task", "contest", "${input:contest}", "${input:lang}"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "presentation": { "reveal": "always", "focus": true, "panel": "dedicated", "clear": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "AtCoder: テスト",
+            "type": "process",
+            "command": "bash",
+            "args": ["${workspaceFolder}/scripts/ac-task", "test", "${file}"],
+            "group": { "kind": "build", "isDefault": true },
+            "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "AtCoder: テスト (PyPy)",
+            "type": "process",
+            "command": "bash",
+            "args": ["${workspaceFolder}/scripts/ac-task", "test", "${file}"],
+            "options": { "env": { "AC_PYTHON": "pypy" } },
+            "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "AtCoder: サンプルを指定して実行",
+            "type": "process",
+            "command": "bash",
+            "args": ["${workspaceFolder}/scripts/ac-task", "run", "${file}", "${input:case}"],
+            "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "AtCoder: 標準入力で実行",
+            "type": "process",
+            "command": "bash",
+            "args": ["${workspaceFolder}/scripts/ac-task", "run", "${file}"],
+            "presentation": { "reveal": "always", "focus": true, "panel": "shared", "clear": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "AtCoder: 提出",
+            "type": "process",
+            "command": "bash",
+            "args": ["${workspaceFolder}/scripts/ac-task", "submit", "${file}"],
+            "presentation": { "reveal": "always", "focus": true, "panel": "shared", "clear": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "AtCoder: 提出 (PyPy)",
+            "type": "process",
+            "command": "bash",
+            "args": ["${workspaceFolder}/scripts/ac-task", "submit", "${file}"],
+            "options": { "env": { "AC_PYTHON": "pypy" } },
+            "presentation": { "reveal": "always", "focus": true, "panel": "shared", "clear": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "C++: デバッグビルド",
+            "type": "process",
+            "command": "g++",
+            "args": [
+                "-std=gnu++23",
+                "-g",
+                "-O0",
+                "-Wall",
+                "-Wextra",
+                "-DLOCAL",
+                "-D_GLIBCXX_DEBUG",
+                "-fsanitize=address,undefined",
+                "-fno-omit-frame-pointer",
+                "-I/opt/ac-library",
+                "-o",
+                "${fileDirname}/a.debug",
+                "${file}",
+                "-Wl,--as-needed",
+                "-lgmpxx",
+                "-lgmp",
+                "-lstdc++exp"
+            ],
+            "options": { "cwd": "${fileDirname}" },
+            "presentation": { "reveal": "silent", "revealProblems": "onProblem", "panel": "shared", "clear": true },
+            "problemMatcher": ["$gcc"]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "contest",
+            "type": "promptString",
+            "description": "コンテスト名 or URL",
+            "default": "abc300"
+        },
+        {
+            "id": "lang",
+            "type": "pickString",
+            "description": "言語",
+            "options": ["cpp", "python"],
+            "default": "cpp"
+        },
+        {
+            "id": "case",
+            "type": "promptString",
+            "description": "テストケース (N で sample-N)",
+            "default": "1"
+        }
+    ]
+}

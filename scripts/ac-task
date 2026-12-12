@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# usage: ac-task contest <contest> [lang]
+#        ac-task <test|run|submit> <file> [args...]
+# .py は AC_PYTHON=pypy なら PyPy
+set -euo pipefail
+
+usage() {
+    sed -n '2,4p' "$0" | sed 's/^# \{0,1\}//' >&2
+    exit 2
+}
+
+[[ $# -ge 2 ]] || usage
+sub=$1
+shift
+
+if [[ $sub == contest ]]; then
+    contest=$1
+    lang=${2:-}
+    cd "$(dirname "$0")/.."
+    atcoder contest "$contest" ${lang:+-l "$lang"}
+
+    id=$(sed -E 's#.*atcoder\.jp/contests/([A-Za-z0-9_-]+).*#\1#' <<<"$contest" | tr '[:upper:]' '[:lower:]')
+    case $lang in
+        python | pypy) src=main.py ;;
+        *) src=main.cpp ;;
+    esac
+    first=$(find "problems/$id" -mindepth 2 -maxdepth 2 -name "$src" 2>/dev/null | sort | head -n 1)
+    if [[ -n $first ]] && command -v code >/dev/null 2>&1; then
+        code -r "$first"
+    fi
+    exit 0
+fi
+
+file=$1
+shift
+if [[ -d $file ]]; then
+    dir=$file
+else
+    dir=$(dirname "$file")
+fi
+
+lang=()
+case $file in
+    *.cpp) lang=(-l cpp) ;;
+    *.py) lang=(-l "${AC_PYTHON:-python}") ;;
+esac
+
+cd "$dir"
+exec atcoder "$sub" "${lang[@]}" "$@"
